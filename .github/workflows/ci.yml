@@ -6,8 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
+        with: {python-version: '3.12'}
       - run: pip install -r apps/api/requirements.txt
       - run: python -m py_compile apps/api/app/main.py
   ingest-check:
