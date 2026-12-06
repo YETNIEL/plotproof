@@ -6,11 +6,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
+        with:
+          python-version: '3.12'
       - run: pip install -r apps/api/requirements.txt
       - run: python -m py_compile apps/api/app/main.py
   ingest-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: ./scripts/git-ingest.sh .ingest/ci-check.txt && test -s .ingest/ci-check.txt
+      - run: bash scripts/git-ingest.sh .ingest/ci-check.txt && test -s .ingest/ci-check.txt
