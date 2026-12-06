@@ -13,4 +13,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: ./scripts/git-ingest.sh .ingest/ci-check.txt && test -s .ingest/ci-check.txt
+      - run: bash scripts/git-ingest.sh .ingest/ci-check.txt && test -s .ingest/ci-check.txt
